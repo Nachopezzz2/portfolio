@@ -275,11 +275,15 @@ function ProjectCard({
 
 // ─── Hero ───────────────────────────────────────────────────────────────────────
 
-function Hero() {
-  const words = ["Frontend", "Developer"];
+const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Work", href: "#work" },
+  { label: "Contact", href: "#contact" },
+];
 
+function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col justify-between px-6 md:px-16 py-12">
+    <section id="hero" className="relative min-h-screen flex flex-col justify-between px-6 md:px-16 py-12">
       {/* Top bar */}
       <motion.div
         className="flex justify-between items-center text-xs tracking-widest text-white/30 uppercase font-mono"
@@ -338,6 +342,25 @@ function Hero() {
         </motion.div>
       </div>
 
+      {/* Right side nav */}
+      <motion.nav
+        className="hidden md:flex flex-col gap-5 absolute right-16 top-1/2 -translate-y-1/2"
+        initial={{ opacity: 0, x: 10 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 1.3, duration: 0.8 }}
+      >
+        {navLinks.map(({ label, href }, i) => (
+          <a
+            key={label}
+            href={href}
+            className="group flex items-center gap-3 text-xs tracking-widest text-white/25 uppercase font-mono hover:text-white/70 transition-colors duration-300"
+          >
+            <span className="block h-px w-4 bg-white/15 group-hover:w-7 group-hover:bg-white/50 transition-all duration-300" />
+            {label}
+          </a>
+        ))}
+      </motion.nav>
+
       {/* Bottom bar */}
       <motion.div
         className="flex justify-between items-end"
@@ -388,7 +411,7 @@ function About() {
   const photoY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
 
   return (
-    <section ref={ref} className="px-6 md:px-16 py-24 md:py-40">
+    <section id="about" ref={ref} className="px-6 md:px-16 py-24 md:py-40">
       <RevealBlock>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
           {/* Photo */}
@@ -458,7 +481,7 @@ function About() {
 
 function Projects() {
   return (
-    <section className="px-6 md:px-16 py-12">
+    <section id="work" className="px-6 md:px-16 py-12">
       <RevealBlock>
         <div className="flex items-center gap-6 mb-4">
           <span className="text-xs tracking-widest text-white/30 uppercase font-mono">
@@ -484,42 +507,60 @@ function Projects() {
 
 function Contact() {
   return (
-    <section className="px-6 md:px-16 py-32 md:py-48 border-t border-white/10">
+    <section id="contact" className="px-6 md:px-16 py-32 md:py-48 border-t border-white/10">
       <RevealBlock>
         <div className="max-w-2xl">
           <span className="text-xs tracking-widest text-white/30 uppercase font-mono block mb-8">
             Contact
           </span>
 
-          <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter leading-none mb-12">
+          <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter leading-none mb-16">
             Let&apos;s build
             <br />
             <span className="text-white/25">something.</span>
           </h2>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          {/* Contact info */}
+          <div className="flex flex-col gap-6 mb-14">
             <a
-              href="mailto:ignaciopezzutti@gmail.com"
-              className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-white/20 text-sm hover:bg-white hover:text-black transition-all duration-300 w-fit"
-            >
-              Get in touch ↗
-            </a>
-            <a
-              href="https://github.com/Nachopezzzzz2"
+              href="https://wa.me/59892980260"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-white/10 text-sm text-white/40 hover:text-white hover:border-white/30 transition-all duration-300 w-fit"
+              className="group flex items-baseline gap-4 w-fit"
             >
-              GitHub ↗
+              <span className="text-xs tracking-widest text-white/25 uppercase font-mono w-16">Phone</span>
+              <span className="text-lg md:text-xl font-light tracking-tight text-white/70 group-hover:text-white transition-colors duration-300 border-b border-transparent group-hover:border-white/30 pb-0.5">
+                +598 92 980 260
+              </span>
             </a>
             <a
-              href="https://linkedin.com/in/ignaciopezzutti"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-white/10 text-sm text-white/40 hover:text-white hover:border-white/30 transition-all duration-300 w-fit"
+              href="mailto:nachopezzz2@gmail.com"
+              className="group flex items-baseline gap-4 w-fit"
             >
-              LinkedIn ↗
+              <span className="text-xs tracking-widest text-white/25 uppercase font-mono w-16">Email</span>
+              <span className="text-lg md:text-xl font-light tracking-tight text-white/70 group-hover:text-white transition-colors duration-300 border-b border-transparent group-hover:border-white/30 pb-0.5">
+                nachopezzz2@gmail.com
+              </span>
             </a>
+          </div>
+
+          {/* Social links */}
+          <div className="flex gap-8">
+            {[
+              { label: "GitHub", href: "https://github.com/Nachopezzzzz2" },
+              { label: "LinkedIn", href: "https://linkedin.com/in/ignaciopezzutti" },
+            ].map(({ label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-2 text-xs tracking-widest text-white/25 uppercase font-mono hover:text-white/60 transition-colors duration-300"
+              >
+                <span className="block h-px w-4 bg-white/15 group-hover:w-6 group-hover:bg-white/40 transition-all duration-300" />
+                {label}
+              </a>
+            ))}
           </div>
         </div>
       </RevealBlock>
