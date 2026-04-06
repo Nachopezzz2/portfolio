@@ -507,61 +507,64 @@ function Projects() {
 
 function Contact() {
   return (
-    <section id="contact" className="px-6 md:px-16 py-32 md:py-48 border-t border-white/10">
+    <section id="contact" className="px-6 md:px-16 pt-32 md:pt-48 pb-16 border-t border-white/10">
       <RevealBlock>
-        <div className="max-w-2xl">
-          <span className="text-xs tracking-widest text-white/30 uppercase font-mono block mb-8">
-            Contact
-          </span>
+        <span className="text-xs tracking-widest text-white/30 uppercase font-mono block mb-16">
+          Contact
+        </span>
 
-          <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter leading-none mb-16">
-            Let&apos;s build
-            <br />
-            <span className="text-white/25">something.</span>
-          </h2>
+        <h2 className="text-5xl md:text-6xl font-semibold tracking-tighter leading-none mb-20">
+          Let&apos;s build
+          <br />
+          <span className="text-white/20">something.</span>
+        </h2>
 
-          {/* Contact info */}
-          <div className="flex flex-col gap-6 mb-14">
+        {/* Contact rows */}
+        <div className="border-t border-white/10">
+          {[
+            {
+              label: "WhatsApp",
+              value: "+598 92 980 260",
+              href: "https://wa.me/59892980260",
+              external: true,
+            },
+            {
+              label: "Email",
+              value: "nachopezzz2@gmail.com",
+              href: "mailto:nachopezzz2@gmail.com",
+              external: false,
+            },
+            {
+              label: "GitHub",
+              value: "Nachopezzzzz2",
+              href: "https://github.com/Nachopezzzzz2",
+              external: true,
+            },
+            {
+              label: "LinkedIn",
+              value: "ignaciopezzutti",
+              href: "https://linkedin.com/in/ignaciopezzutti",
+              external: true,
+            },
+          ].map(({ label, value, href, external }) => (
             <a
-              href="https://wa.me/59892980260"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-baseline gap-4 w-fit"
+              key={label}
+              href={href}
+              target={external ? "_blank" : undefined}
+              rel={external ? "noopener noreferrer" : undefined}
+              className="group flex items-center justify-between py-5 border-b border-white/10 hover:border-white/25 transition-colors duration-300"
             >
-              <span className="text-xs tracking-widest text-white/25 uppercase font-mono w-16">Phone</span>
-              <span className="text-lg md:text-xl font-light tracking-tight text-white/70 group-hover:text-white transition-colors duration-300 border-b border-transparent group-hover:border-white/30 pb-0.5">
-                +598 92 980 260
-              </span>
-            </a>
-            <a
-              href="mailto:nachopezzz2@gmail.com"
-              className="group flex items-baseline gap-4 w-fit"
-            >
-              <span className="text-xs tracking-widest text-white/25 uppercase font-mono w-16">Email</span>
-              <span className="text-lg md:text-xl font-light tracking-tight text-white/70 group-hover:text-white transition-colors duration-300 border-b border-transparent group-hover:border-white/30 pb-0.5">
-                nachopezzz2@gmail.com
-              </span>
-            </a>
-          </div>
-
-          {/* Social links */}
-          <div className="flex gap-8">
-            {[
-              { label: "GitHub", href: "https://github.com/Nachopezzzzz2" },
-              { label: "LinkedIn", href: "https://linkedin.com/in/ignaciopezzutti" },
-            ].map(({ label, href }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 text-xs tracking-widest text-white/25 uppercase font-mono hover:text-white/60 transition-colors duration-300"
-              >
-                <span className="block h-px w-4 bg-white/15 group-hover:w-6 group-hover:bg-white/40 transition-all duration-300" />
+              <span className="text-xs tracking-widest text-white/30 uppercase font-mono w-24">
                 {label}
-              </a>
-            ))}
-          </div>
+              </span>
+              <span className="text-sm md:text-base text-white/50 group-hover:text-white transition-colors duration-300 font-light tracking-wide">
+                {value}
+              </span>
+              <span className="text-white/20 group-hover:text-white/60 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                ↗
+              </span>
+            </a>
+          ))}
         </div>
       </RevealBlock>
 
